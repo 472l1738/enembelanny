@@ -1,0 +1,1676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+
+<title>LANNY — Urban Edge Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #111111;
+    --dark: #191919;
+    --panel: #222222;
+    --orange: #ff5a1f;
+    --orange-light: #ff8659;
+    --white: #f4f2ed;
+    --grey: #aaa9a4;
+    --line: #383838;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+::selection {
+    background: var(--orange);
+    color: white;
+}
+
+.container {
+    width: 89%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.mono {
+    font-family: 'Space Mono', monospace;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--grey);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.menu-button {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 800px;
+    background:
+        linear-gradient(90deg, rgba(17,17,17,.98), rgba(17,17,17,.72)),
+        repeating-linear-gradient(
+            135deg,
+            #191919 0,
+            #191919 2px,
+            #151515 2px,
+            #151515 4px
+        );
+    display: flex;
+    align-items: center;
+    padding: 140px 0 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "09";
+    position: absolute;
+    right: -20px;
+    bottom: -140px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 500px;
+    font-weight: 900;
+    color: rgba(255,255,255,.025);
+    line-height: 1;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--orange);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border-left: 3px solid var(--orange);
+    padding-left: 12px;
+}
+
+.hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(100px, 15vw, 190px);
+    font-weight: 900;
+    line-height: .75;
+    letter-spacing: -5px;
+    margin: 35px 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--orange);
+    margin-left: 55px;
+}
+
+.hero-description {
+    max-width: 420px;
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    background: var(--orange);
+    color: white;
+    padding: 16px 25px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: white;
+    color: var(--black);
+    transform: translateY(-4px);
+}
+
+.hero-photo-wrap {
+    position: relative;
+    max-width: 420px;
+    margin: auto;
+}
+
+.hero-photo-wrap::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: 25px;
+    bottom: 25px;
+    border: 2px solid var(--orange);
+}
+
+.hero-photo {
+    height: 510px;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+    background: var(--panel);
+    filter: grayscale(25%);
+}
+
+.photo-stamp {
+    position: absolute;
+    bottom: 25px;
+    right: -20px;
+    z-index: 2;
+    background: var(--orange);
+    padding: 13px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* TICKER */
+
+.ticker {
+    background: var(--orange);
+    color: white;
+    padding: 17px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker-track {
+    display: inline-flex;
+    gap: 35px;
+    animation: ticker 24s linear infinite;
+}
+
+.ticker span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 110px 0;
+}
+
+.section-label {
+    color: var(--orange);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(55px, 8vw, 100px);
+    font-weight: 900;
+    line-height: .88;
+    text-transform: uppercase;
+    margin-top: 18px;
+}
+
+.section-title span {
+    color: var(--orange);
+}
+
+.section-description {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 2;
+    max-width: 430px;
+    margin-top: 22px;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--white);
+    color: var(--black);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 230px;
+    font-weight: 900;
+    color: #e6e3dc;
+    line-height: .8;
+}
+
+.about-quote {
+    background: var(--orange);
+    color: white;
+    padding: 25px;
+    margin-top: 25px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.about-copy h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 43px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.about-copy p {
+    color: #777;
+    font-size: 13px;
+    line-height: 2.1;
+    margin-bottom: 17px;
+}
+
+/* PROFILE */
+
+.profile {
+    background: #e6e4df;
+    color: var(--black);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: stretch;
+}
+
+.profile-panel {
+    background: var(--black);
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 370px;
+}
+
+.profile-panel .mono {
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.profile-panel h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 65px;
+    font-weight: 900;
+    line-height: .85;
+    text-transform: uppercase;
+}
+
+.profile-panel h3 span {
+    color: var(--orange);
+}
+
+.profile-panel p {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 19px 0;
+    border-bottom: 1px solid #c6c3bb;
+}
+
+.detail-row span:first-child {
+    color: #777;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.detail-row span:last-child {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* PERSONALITY */
+
+.personality {
+    background: var(--dark);
+}
+
+.personality-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 55px;
+}
+
+.personality-card {
+    padding: 35px;
+    background: var(--panel);
+    border-left: 4px solid var(--orange);
+}
+
+.personality-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.personality-card p {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.personality-card.strength {
+    border-color: #7dba86;
+}
+
+.personality-card.improve {
+    border-color: var(--orange);
+}
+
+/* HOBBIES */
+
+.hobbies {
+    background: var(--black);
+}
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 55px;
+}
+
+.hobby-card {
+    min-height: 280px;
+    padding: 30px;
+    background: var(--panel);
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-6px);
+    background: #2b2b2b;
+}
+
+.hobby-card.large {
+    grid-column: span 2;
+    min-height: 230px;
+    background: var(--orange);
+}
+
+.hobby-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--orange);
+    letter-spacing: 2px;
+}
+
+.hobby-card.large .hobby-number {
+    color: white;
+}
+
+.hobby-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 45px;
+    position: relative;
+    z-index: 1;
+}
+
+.hobby-card p {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 330px;
+    margin-top: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.hobby-card.large p {
+    color: #fff0e9;
+}
+
+.hobby-icon {
+    position: absolute;
+    right: 25px;
+    bottom: 5px;
+    font-size: 95px;
+    opacity: .15;
+}
+
+/* ADVENTURE */
+
+.adventure {
+    background: #e6e4df;
+    color: var(--black);
+}
+
+.adventure-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.adventure-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(60px, 9vw, 110px);
+    font-weight: 900;
+    line-height: .8;
+    text-transform: uppercase;
+}
+
+.adventure-heading span {
+    color: var(--orange);
+    display: block;
+}
+
+.adventure-copy p {
+    font-size: 13px;
+    line-height: 2.1;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.adventure-quote {
+    border-left: 4px solid var(--orange);
+    padding-left: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* BOXING */
+
+.boxing {
+    background: var(--orange);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.boxing::after {
+    content: "FIGHT";
+    position: absolute;
+    right: -30px;
+    bottom: -100px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 300px;
+    font-weight: 900;
+    color: rgba(0,0,0,.08);
+}
+
+.boxing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.boxing h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(75px, 12vw, 145px);
+    font-weight: 900;
+    line-height: .78;
+    text-transform: uppercase;
+}
+
+.boxing h2 span {
+    color: var(--black);
+}
+
+.boxing-copy p {
+    font-size: 13px;
+    line-height: 2.1;
+    color: #fff0e9;
+    margin-bottom: 20px;
+}
+
+.boxing-tag {
+    display: inline-block;
+    border: 1px solid white;
+    padding: 12px 17px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* FUTURE */
+
+.future {
+    background: var(--dark);
+}
+
+.future-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 70px;
+    align-items: center;
+    margin-top: 55px;
+}
+
+.future-statement {
+    background: var(--orange);
+    color: white;
+    min-height: 350px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.future-statement small {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.future-statement h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 60px;
+    line-height: .85;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.future-copy h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 43px;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: .95;
+    margin-bottom: 25px;
+}
+
+.future-copy h3 span {
+    color: var(--orange);
+}
+
+.future-copy p {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 2.1;
+    margin-bottom: 18px;
+}
+
+/* GOALS */
+
+.goals {
+    background: var(--white);
+    color: var(--black);
+}
+
+.goals-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 50px;
+}
+
+.goal {
+    padding: 28px;
+    background: #e9e7e0;
+    min-height: 190px;
+    border-top: 4px solid var(--orange);
+}
+
+.goal span {
+    color: var(--orange);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+}
+
+.goal h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    text-transform: uppercase;
+    margin: 25px 0 10px;
+}
+
+.goal p {
+    color: #777;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* CLOSING */
+
+.closing {
+    background: var(--black);
+    text-align: center;
+    padding: 140px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.closing::before {
+    content: "L";
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 500px;
+    font-weight: 900;
+    color: rgba(255,255,255,.025);
+    left: 50%;
+    top: -130px;
+    transform: translateX(-50%);
+}
+
+.closing .mono {
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.closing h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(65px, 11vw, 140px);
+    font-weight: 900;
+    line-height: .8;
+    text-transform: uppercase;
+    margin: 35px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.closing h2 span {
+    color: var(--orange);
+}
+
+.closing p {
+    max-width: 570px;
+    margin: auto;
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 2.1;
+    position: relative;
+    z-index: 1;
+}
+
+.closing-signature {
+    color: var(--orange);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #090909;
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-inner p,
+.footer-inner a {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--grey);
+    letter-spacing: 1px;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px 6%;
+        background: var(--dark);
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .profile-grid,
+    .adventure-grid,
+    .boxing-grid,
+    .future-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-grid {
+        gap: 65px;
+    }
+
+    .hero-photo-wrap {
+        width: 80%;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .about-number {
+        font-size: 150px;
+    }
+
+    .personality-grid {
+        gap: 20px;
+    }
+}
+
+@media(max-width: 580px) {
+    .container {
+        width: 90%;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 140px;
+    }
+
+    .hero h1 {
+        font-size: 105px;
+    }
+
+    .hero h1 span {
+        margin-left: 20px;
+    }
+
+    .hero-photo-wrap {
+        width: 85%;
+    }
+
+    .hero-photo {
+        height: 390px;
+    }
+
+    .profile-panel {
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .profile-panel h3 {
+        font-size: 55px;
+    }
+
+    .personality-grid,
+    .hobby-grid,
+    .goals-list {
+        grid-template-columns: 1fr;
+    }
+
+    .hobby-card.large {
+        grid-column: auto;
+    }
+
+    .hobby-card {
+        min-height: 250px;
+    }
+
+    .hobby-card h3 {
+        font-size: 40px;
+    }
+
+    .future-statement {
+        min-height: 280px;
+    }
+
+    .future-statement h3 {
+        font-size: 53px;
+    }
+
+    .closing {
+        padding: 100px 0;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">LANNY<span>.</span></a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#profile">Profile</a>
+            <a href="#personality">Personality</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#boxing">Boxing</a>
+            <a href="#future">Future</a>
+        </div>
+
+        <button class="menu-button" onclick="toggleMenu()" aria-label="Open menu">
+            ☰
+        </button>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <div class="hero-label">
+                PERSONAL PORTFOLIO / 2026
+            </div>
+
+            <h1>
+                ENEMBE
+                <span>LANNY.</span>
+            </h1>
+
+            <p class="hero-description">
+                A young mind with an adventurous spirit.
+                Always ready to explore, learn something new,
+                and take on the next challenge.
+            </p>
+
+            <a href="#about" class="hero-button">
+                EXPLORE MY STORY ↗
+            </a>
+
+        </div>
+
+        <div class="hero-photo-wrap">
+
+            <img
+                src="profile.jpg"
+                alt="Enembe Lanny Ellychardo"
+                class="hero-photo"
+            >
+
+            <div class="photo-stamp">
+                THE LANNY EDITION
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- TICKER -->
+
+<div class="ticker">
+    <div class="ticker-track">
+        <span>STAY FOCUSED</span>
+        <span>✦</span>
+        <span>KEEP EXPLORING</span>
+        <span>✦</span>
+        <span>NEVER STOP LEARNING</span>
+        <span>✦</span>
+        <span>STAY FOCUSED</span>
+        <span>✦</span>
+        <span>KEEP EXPLORING</span>
+        <span>✦</span>
+        <span>NEVER STOP LEARNING</span>
+        <span>✦</span>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="container">
+
+        <div class="section-label">01 / INTRODUCTION</div>
+
+        <h2 class="section-title">
+            THIS IS <span>MY STORY.</span>
+        </h2>
+
+        <div class="about-grid" style="margin-top:55px;">
+
+            <div>
+                <div class="about-number">01</div>
+
+                <div class="about-quote">
+                    "Always ready to try something new."
+                </div>
+            </div>
+
+            <div class="about-copy">
+
+                <h3>HELLO, I'M LANNY.</h3>
+
+                <p>
+                    My name is Enembe Lanny Ellychardo,
+                    but people usually call me Lanny.
+                    I am 17 years old and was born on
+                    7 November 2009.
+                </p>
+
+                <p>
+                    I currently live in Manado with my family,
+                    which consists of six members.
+                    Family is an important part of my life
+                    and one of the reasons I want to keep
+                    working toward my goals.
+                </p>
+
+                <p>
+                    I really enjoy trying new things,
+                    experiencing different situations,
+                    and finding opportunities to learn
+                    something on my own.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section class="profile" id="profile">
+
+    <div class="container">
+
+        <div class="section-label">02 / PERSONAL INFORMATION</div>
+
+        <h2 class="section-title">
+            THE <span>DETAILS.</span>
+        </h2>
+
+        <div class="profile-grid" style="margin-top:55px;">
+
+            <div class="profile-panel">
+
+                <div class="mono">A QUICK INTRODUCTION</div>
+
+                <h3>
+                    BUILT TO<br>
+                    <span>EXPLORE.</span>
+                </h3>
+
+                <p>
+                    A student who enjoys practical learning,
+                    new experiences, sports, and adventure.
+                </p>
+
+            </div>
+
+            <div class="profile-details">
+
+                <div class="detail-row">
+                    <span>Full Name</span>
+                    <span>Enembe Lanny Ellychardo</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Nickname</span>
+                    <span>Lanny</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Age</span>
+                    <span>17 Years Old</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Birthday</span>
+                    <span>7 November 2009</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Hometown</span>
+                    <span>Manado, Indonesia</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>School</span>
+                    <span>Manado Independent School</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Grade</span>
+                    <span>Grade 11</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Family</span>
+                    <span>6 Members</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PERSONALITY -->
+
+<section class="personality" id="personality">
+
+    <div class="container">
+
+        <div class="section-label">03 / WHO I AM</div>
+
+        <h2 class="section-title">
+            MY <span>PERSONALITY.</span>
+        </h2>
+
+        <p class="section-description">
+            Everyone has strengths and things to improve.
+            I believe knowing both is part of becoming
+            a better version of myself.
+        </p>
+
+        <div class="personality-grid">
+
+            <div class="personality-card strength">
+
+                <div class="hobby-number">01 / MY STRENGTH</div>
+
+                <h3>Easy to Adapt.</h3>
+
+                <p>
+                    I would describe myself as friendly
+                    and someone who likes trying new things.
+                    One of my strengths is my ability to
+                    adapt to new situations quite easily.
+                </p>
+
+            </div>
+
+            <div class="personality-card improve">
+
+                <div class="hobby-number">02 / ROOM TO GROW</div>
+
+                <h3>Stay Focused.</h3>
+
+                <p>
+                    Something I would like to improve
+                    about myself is my ability to stay
+                    focused. I want to become more
+                    consistent and committed to my goals.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOBBIES -->
+
+<section class="hobbies" id="hobbies">
+
+    <div class="container">
+
+        <div class="section-label">04 / WHAT I ENJOY</div>
+
+        <h2 class="section-title">
+            LIFE OUTSIDE <span>SCHOOL.</span>
+        </h2>
+
+        <p class="section-description">
+            My free time is all about activities
+            that keep me entertained, active,
+            and excited to explore.
+        </p>
+
+        <div class="hobby-grid">
+
+            <div class="hobby-card">
+
+                <div class="hobby-number">01 / GAMING</div>
+
+                <h3>MOBILE GAMES.</h3>
+
+                <p>
+                    I enjoy playing mobile games,
+                    especially Mobile Legends,
+                    whenever I have free time.
+                </p>
+
+                <div class="hobby-icon">🎮</div>
+
+            </div>
+
+            <div class="hobby-card">
+
+                <div class="hobby-number">02 / SPORTS</div>
+
+                <h3>BASKETBALL.</h3>
+
+                <p>
+                    Basketball is one of the sports
+                    I enjoy playing and a fun way
+                    to spend my time.
+                </p>
+
+                <div class="hobby-icon">🏀</div>
+
+            </div>
+
+            <div class="hobby-card large">
+
+                <div class="hobby-number">03 / MOVEMENT</div>
+
+                <h3>ALWAYS ACTIVE.</h3>
+
+                <p>
+                    I also enjoy going outside,
+                    exploring new places, and
+                    finding activities that make
+                    my free time more exciting.
+                </p>
+
+                <div class="hobby-icon">⚡</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ADVENTURE -->
+
+<section class="adventure">
+
+    <div class="container adventure-grid">
+
+        <div>
+
+            <div class="section-label">05 / OUTDOOR EXPERIENCES</div>
+
+            <h2 class="adventure-heading">
+                FIND<br>
+                YOUR<br>
+                <span>VIEW.</span>
+            </h2>
+
+        </div>
+
+        <div class="adventure-copy">
+
+            <p>
+                I like going to places with beautiful views.
+                For example, I enjoy climbing mountains
+                or visiting places that make me feel happy.
+            </p>
+
+            <p>
+                I enjoy the experience of discovering
+                somewhere new, seeing different scenery,
+                and making memories along the way.
+            </p>
+
+            <div class="adventure-quote">
+                "New places. New experiences. New memories."
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BOXING -->
+
+<section class="boxing" id="boxing">
+
+    <div class="container boxing-grid">
+
+        <div>
+            <div class="section-label" style="color:white;">
+                06 / SPORT & COMPETITION
+            </div>
+
+            <h2>
+                BOXING<br>
+                <span>MINDSET.</span>
+            </h2>
+        </div>
+
+        <div class="boxing-copy">
+
+            <p>
+                I am also interested in boxing
+                and enjoy the challenge of learning
+                about the sport.
+            </p>
+
+            <p>
+                I like joining boxing competitions
+                because they give me opportunities
+                to challenge myself, gain experience,
+                and learn from every event.
+            </p>
+
+            <span class="boxing-tag">
+                DISCIPLINE • EXPERIENCE • GROWTH
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section class="profile">
+
+    <div class="container">
+
+        <div class="section-label">07 / MY EDUCATION</div>
+
+        <h2 class="section-title">
+            LEARN BY <span>DOING.</span>
+        </h2>
+
+        <div class="profile-grid" style="margin-top:55px;">
+
+            <div class="profile-panel">
+
+                <div class="mono">MANADO INDEPENDENT SCHOOL</div>
+
+                <h3>
+                    GRADE<br>
+                    <span>11.</span>
+                </h3>
+
+                <p>
+                    Currently studying and discovering
+                    new things through school experiences.
+                </p>
+
+            </div>
+
+            <div class="profile-details">
+
+                <div class="detail-row">
+                    <span>School</span>
+                    <span>Manado Independent School</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Current Grade</span>
+                    <span>Grade 11</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Favorite Learning Style</span>
+                    <span>Practical Activities</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>What I Enjoy</span>
+                    <span>Hands-on Experiences</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>My Approach</span>
+                    <span>Learn by Experiencing</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FUTURE -->
+
+<section class="future" id="future">
+
+    <div class="container">
+
+        <div class="section-label">08 / LOOKING AHEAD</div>
+
+        <h2 class="section-title">
+            THE NEXT <span>CHAPTER.</span>
+        </h2>
+
+        <div class="future-layout">
+
+            <div class="future-statement">
+
+                <small>MY FUTURE MINDSET</small>
+
+                <h3>
+                    BE<br>
+                    SOMEONE<br>
+                    RELIABLE.
+                </h3>
+
+                <small>RESPONSIBILITY STARTS WITH ME.</small>
+
+            </div>
+
+            <div class="future-copy">
+
+                <h3>
+                    MORE THAN<br>
+                    JUST <span>SUCCESS.</span>
+                </h3>
+
+                <p>
+                    Looking ahead, one of my future goals
+                    is to help guide people who have not
+                    yet found their purpose in life.
+                </p>
+
+                <p>
+                    I hope to become someone others can
+                    depend on and achieve a stable life.
+                    Most importantly, I want to become
+                    a responsible person who stands by
+                    his words and keeps his promises.
+                </p>
+
+                <p>
+                    I also want to make my parents happy
+                    and give them reasons to be proud
+                    of the person I become.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GOALS -->
+
+<section class="goals">
+
+    <div class="container">
+
+        <div class="section-label">09 / WHAT MATTERS MOST</div>
+
+        <h2 class="section-title">
+            MY <span>PRINCIPLES.</span>
+        </h2>
+
+        <div class="goals-list">
+
+            <div class="goal">
+                <span>01 / RESPONSIBILITY</span>
+                <h3>Keep My Word.</h3>
+                <p>
+                    Be someone who stands by what
+                    he says and keeps his promises.
+                </p>
+            </div>
+
+            <div class="goal">
+                <span>02 / PURPOSE</span>
+                <h3>Help Others.</h3>
+                <p>
+                    Support and guide people
+                    as they discover their purpose.
+                </p>
+            </div>
+
+            <div class="goal">
+                <span>03 / FAMILY</span>
+                <h3>Make Them Proud.</h3>
+                <p>
+                    Work toward a stable future
+                    and make my parents happy.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLOSING -->
+
+<section class="closing">
+
+    <div class="container">
+
+        <div class="mono">END OF THE INTRODUCTION</div>
+
+        <h2>
+            NOT DONE.<br>
+            JUST <span>GETTING STARTED.</span>
+        </h2>
+
+        <p>
+            I know there is still a lot ahead of me.
+            There are more things to learn, places
+            to explore, and goals to achieve.
+            I will keep trying, keep improving,
+            and keep becoming someone my family
+            and the people around me can depend on.
+        </p>
+
+        <div class="closing-signature">
+            ENEMBE LANNY ELLYCHARDO
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <p>© 2026 LANNY — PERSONAL PORTFOLIO</p>
+
+        <p>BUILT WITH PURPOSE.</p>
+
+        <a href="#home">BACK TO TOP ↑</a>
+
+    </div>
+
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(
+    ".section-label, .section-title, .about-grid, .profile-panel, .detail-row, .personality-card, .hobby-card, .adventure-grid, .boxing-grid, .future-layout, .goal"
+).forEach(element => {
+    element.classList.add("reveal");
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
